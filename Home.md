@@ -16,15 +16,6 @@
 - **Quiet failures:** a plain `text/plain` 404 for unknown or disallowed public shares, no Nextcloud error page.
 - **Privacy-friendly:** cookie-free responses (best effort).
 
-## 🧭 Versions
-
-| App line | Nextcloud | Documentation |
-|---|---|---|
-| 0.8 | 34 and later | this wiki |
-| 0.7 | 32 and 33 | [README of the 0.7 line](https://github.com/ernolf/files_sharing_raw/blob/stable0.7/README.md) |
-
-The App Store offers each server the line that fits its Nextcloud version.
-
 ## 🚀 Next steps
 
 **Getting started**
