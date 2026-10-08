@@ -1,0 +1,3 @@
+<p align="center">
+<a href="https://github.com/ernolf/files_sharing_raw"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@main/img/app.svg"><img src="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@main/img/app-dark.svg" width="24" align="absmiddle" alt="Raw Fileserver"></picture></a> &nbsp;© 2024-2026 [ernolf] Raphael Gradenwitz &nbsp;·&nbsp; <a href="https://github.com/ernolf/files_sharing_raw/blob/main/LICENSES/AGPL-3.0-or-later.txt">AGPL-3.0-or-later</a> &nbsp;·&nbsp; <a href="https://github.com/ernolf/files_sharing_raw/issues">Report an issue</a>
+</p>
