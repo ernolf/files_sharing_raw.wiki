@@ -1,7 +1,7 @@
 # 🚀 Caching and HTTP behavior
 
 > [!TIP]
-> **TL;DR** Public responses are cacheable (`public, max-age=300` plus stale directives), private ones are not. Every response carries an `ETag` and, where the mtime is known, `Last-Modified`, so clients revalidate with a cheap `304`. No cookies are set.
+> **TL;DR** Public responses are cached for 5 minutes, private ones not. `ETag` and `Last-Modified` allow cheap `304` revalidation.
 
 ## 🗄️ Cache-Control
 
@@ -57,3 +57,7 @@ Public URLs answer every failure the same way: unknown token, share without raw 
 ## ✉️ Content-Type and charset
 
 `text/*`, `application/xml` and `*+xml` types get `; charset=utf-8`. For files without an extension, or with the generic type `application/octet-stream`, the type is detected from the first bytes of the content.
+
+## ➡️ Next
+
+[[Webserver offload]]

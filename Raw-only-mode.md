@@ -1,7 +1,7 @@
 # 🙈 Raw-only mode
 
 > [!TIP]
-> **TL;DR** Raw-only makes the normal share page `/s/<token>` answer with 404, so the share is reachable only through `/raw/<token>`. It does not enable raw access by itself.
+> **TL;DR** Blocks the share page `/s/<token>`, so the share is reachable only through `/raw/<token>`.
 
 For a **shared folder** this matters most: without raw-only, anyone with the share link can open the folder in Nextcloud's UI, browse the tree and discover every file. With raw-only there is no browsing at all, only requests for known file paths under `/raw/` succeed.
 
@@ -10,7 +10,7 @@ For a **shared folder** this matters most: without raw-only, anyone with the sha
 
 ## 🖱️ In the Files sidebar
 
-With **Enable raw link** active, open the **⋯ menu** in the raw link row and tick **Raw only**. From then on `/s/<token>` returns 404 for that share.
+With **Enable raw link** active, open the **⋯** (three dots) menu in the raw link row and tick **Raw only**. From then on `/s/<token>` returns 404 for that share.
 
 ## ⚙️ In the config
 
@@ -50,3 +50,7 @@ Here `html`, `platform` and every `nc-*` token are served under `/raw/`, while `
 
 > [!NOTE]
 > A token may be listed in `raw_only_tokens` without being in `allowed_raw_tokens`. Then both `/s/<token>` and `/raw/<token>` return 404, unless the token is enabled through the toggle in the Files sidebar. That is a valid setup for shares managed in the UI while raw-only is enforced from the config.
+
+## ➡️ Next
+
+[[Content Security Policy]]

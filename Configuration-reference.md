@@ -1,7 +1,7 @@
 # 📒 Configuration reference
 
 > [!TIP]
-> **TL;DR** All settings are Nextcloud system config keys, best kept in `config/raw.config.php`. One app config value sets who may edit per-share CSPs.
+> **TL;DR** All settings are system config keys, best kept in `config/raw.config.php`.
 
 ## 🔑 System config keys
 

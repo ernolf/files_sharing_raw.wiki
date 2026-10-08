@@ -1,7 +1,7 @@
 # 📤 Webserver offload
 
 > [!TIP]
-> **TL;DR** With `raw_sendfile_backend` set to `apache` or `nginx`, PHP only sends the headers and the webserver sends the file body. Off by default. With nginx set a size threshold, because offloaded nginx responses carry no CSP.
+> **TL;DR** Apache or nginx send the file body instead of PHP. Off by default. With nginx set a size threshold: offloaded nginx responses carry no CSP.
 
 ## ⚙️ Settings
 
@@ -86,3 +86,7 @@ curl -sI -H 'X-Raw-Offload-Debug: 1' 'https://cloud.example.com/raw/<token>/vide
 | `none; reason=not_modified` | `304`, no body to send |
 
 Without the debug header an offloaded response still carries `X-Raw-Offload: apache-xsendfile` or `nginx-x-accel`.
+
+## ➡️ Next
+
+[[Configuration reference]]

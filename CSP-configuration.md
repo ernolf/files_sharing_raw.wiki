@@ -1,7 +1,7 @@
-# 🧾 CSP configuration (`raw_csp`)
+# 🧾 CSP configuration in the config file (`raw_csp`)
 
 > [!TIP]
-> **TL;DR** `raw_csp` in `config/raw.config.php` maps selectors (`token`, `path_prefix`, `path_contains`, `extension`, `mimetype`) to policies. Write a policy as an associative array of directive → sources; the app turns it into one header line. Check the result with `curl -I`.
+> **TL;DR** `raw_csp` in [`config/raw.config.php`](Configuration-reference#-a-dedicated-rawconfigphp) sets CSPs by token, path, extension or MIME type.
 
 The rules apply to all shares. The order in which selectors and the per-share CSP are tried is described in [[Content Security Policy]].
 
@@ -187,6 +187,10 @@ If the policy is not the expected one:
 - check that the selector fits the URL form (token, path, extension);
 - check that no selector earlier in the matching order catches the request first;
 - remember that `token` never matches private URLs.
+
+## ➡️ Next
+
+[[Caching and HTTP behavior]]
 
 [`child-src`]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/child-src
 [`connect-src`]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src

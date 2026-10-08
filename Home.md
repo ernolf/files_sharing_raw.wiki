@@ -5,7 +5,7 @@
 **Raw Fileserver** serves files **as-is**: a link points to the file itself, without any of Nextcloud's UI around it. That makes it easy to host static web pages, RSS feeds, images or other assets in Nextcloud and embed or link them elsewhere.
 
 > [!TIP]
-> **TL;DR** Install the app, create a public share link, open the share's **Advanced settings** in the Files sidebar and switch on **Enable raw link**. The file is now served at `https://your-nextcloud/raw/<token>`, folders at `https://your-nextcloud/raw/<token>/<path>`. Every response carries a strict Content-Security-Policy that you can relax per share, per path, per extension or per MIME type.
+> **TL;DR** Share a link, tick **Enable raw link** in the share's **Advanced settings**, and the file is served at `/raw/<token>`.
 
 ## 🎯 Design goals
 

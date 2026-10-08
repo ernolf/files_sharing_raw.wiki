@@ -1,7 +1,7 @@
 # 📦 Installation
 
 > [!TIP]
-> **TL;DR** Apps → category **Files** → **Raw Fileserver** → install, or `occ app:enable files_sharing_raw`. Updates come through the Apps page like for any other app.
+> **TL;DR** Apps → category **Files** → **Raw Fileserver** → install, or `occ app:enable files_sharing_raw`.
 
 ## 🛒 From the App Store
 
@@ -25,4 +25,4 @@ Update from the Apps page in the admin UI, no manual steps needed. For source-ba
 
 ## ➡️ Next
 
-[[Enabling raw access]] shows how to switch on the first raw link.
+[[URL forms]]

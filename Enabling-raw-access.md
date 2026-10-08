@@ -1,18 +1,20 @@
 # 🔓 Enabling raw access
 
 > [!TIP]
-> **TL;DR** Nothing is served until a token is enabled. Either switch on **Enable raw link** in the share's Advanced settings, or list the token (or a wildcard for it) in `allowed_raw_tokens` / `allowed_raw_token_wildcards`. Both ways can be combined; the config wins.
+> **TL;DR** Nothing is served until a token is enabled, in the Files sidebar or in the config.
 
 > [!WARNING]
-> **Password-protected shares are served without a password check.** Raw delivery has no UI and therefore no password prompt, so `/raw/{token}` hands the content to anyone who has the URL, whatever password is set on the share. Enable raw access only on shares whose content may be public.
+> **Password-protected shares are served without a password check.** Raw delivery has no UI and therefore no password prompt, so `/raw/{token}` hands the content to anyone who has the URL, whatever password is set on the share. Enable raw access only on shares whose content may be public. For password-protected access use [WebDAV on public shares](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html#accessing-public-shares-over-webdav).
 
 ## 🖱️ In the Files sidebar
 
 Open the share in the Files app (sidebar → **Advanced settings**), switch on **Enable raw link** and click **Update share**. The share is served under `/raw/{token}` right away.
 
+<img src="images/raw-link-sidebar.png" alt="Enable raw link in the share's Advanced settings" width="400">
+
 The state is stored per share in the database and removed together with the share.
 
-With the raw link enabled, the **⋯ menu** in the raw link row offers two more entries:
+With the raw link enabled, the **⋯** (three dots) menu in the raw link row offers two more entries:
 
 - **Raw only**: see [[Raw-only mode]]
 - **Edit CSP**: see [[Content Security Policy]]
@@ -64,3 +66,7 @@ Meaningful share tokens such as `html`, `javascript` or `data_json` instead of a
 
 - Review the enabled tokens and wildcards from time to time.
 - Try token and CSP changes on a test instance before production.
+
+## ➡️ Next
+
+[[Raw-only mode]]

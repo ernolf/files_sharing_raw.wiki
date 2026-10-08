@@ -1,7 +1,7 @@
 # 🛡️ Content Security Policy
 
 > [!TIP]
-> **TL;DR** Every raw response carries a `Content-Security-Policy` header. Without any rule it is a very strict sandbox. A policy can be set per share in the Files sidebar, or in the config by token, path, extension or MIME type; the most specific match wins.
+> **TL;DR** Every raw response carries a strict CSP. Relax it per share in the Files sidebar or by rules in the config file.
 
 ## 🔒 The default policy
 
@@ -27,13 +27,14 @@ The app checks these selectors in order and uses the first that matches:
 | 6 | `mimetype` (config) | MIME type, for example `text/html`, `application/json` |
 | 7 | default | the policy above |
 
-Private URLs (`/raw/u/...`) carry no share token, so neither `token` nor a per-share CSP can match them.
+> [!IMPORTANT]
+> Private URLs (`/raw/u/...`) carry no share token, so neither `token` nor a per-share CSP can match them.
 
-The config selectors are described in [[CSP configuration]].
+The config selectors are set in [`config/raw.config.php`](Configuration-reference#-a-dedicated-rawconfigphp) and described in [[CSP configuration]].
 
 ## 🖊️ Per-share CSP in the Files sidebar
 
-In the **⋯ menu** of the raw link row, **Edit CSP** opens a panel with a **preset dropdown** and an **editable text field**. The value is stored in the database and applies to the next request.
+In the **⋯** (three dots) menu of the raw link row, **Edit CSP** opens a panel with a **preset dropdown** and an **editable text field**. The value is stored in the database and applies to the next request.
 
 | Preset | Stored value | Suited for |
 |---|---|---|
@@ -48,7 +49,11 @@ A preset only fills the text field. The text stays editable, and what is in the 
 
 ## 👥 CSP editors
 
-**Edit CSP** is limited to the `admin` group by default. To hand it to another group, select the group under **Administration settings → Sharing → Raw Fileserver**, or set it with occ:
+**Edit CSP** is limited to the `admin` group by default. To hand it to another group, select the group under **Administration settings → Sharing → Raw Fileserver**:
+
+<img src="images/csp-editor-group.png" alt="CSP editor group in the Sharing admin settings" width="420">
+
+Or set it with occ:
 
 ```bash
 occ group:add raw_csp_allowed
@@ -63,3 +68,7 @@ occ config:app:set files_sharing_raw csp_editor_group --value="raw_csp_allowed"
 - Avoid `script-src 'unsafe-inline'` unless it is really needed; prefer nonces or narrow policies.
 - `extension` and path rules give the most predictable results. `path_contains` with `'/html/'` is the safest way to target a folder named `html`.
 - Use `token` in `raw_csp` only when you want per-token policies from the config; the per-share editor covers the same need in the UI.
+
+## ➡️ Next
+
+[[CSP configuration]]

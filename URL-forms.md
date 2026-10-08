@@ -1,7 +1,7 @@
 # 🔗 URL forms
 
 > [!TIP]
-> **TL;DR** Public share: `/raw/<token>`, inside a shared folder: `/raw/<token>/<path>`. Own files while logged in: `/raw/u/<user>/<path>`. The token `rss` also answers at `/rss`.
+> **TL;DR** `/raw/<token>` and `/raw/<token>/<path>` for shares, `/raw/u/<user>/<path>` for your own files.
 
 ## 🌍 Public shares
 
@@ -48,13 +48,6 @@ Nextcloud core grants the app the root aliases `/raw` and `/rss`, so these short
 
 `/rss` and `/rss/{path}` behave exactly like `/raw/rss` and `/raw/rss/{path}`. The share token behind them is `rss`, and it has to be enabled like any other token.
 
-## 🕰️ Legacy URLs
+## ➡️ Next
 
-The long form under `/apps/files_sharing_raw/` keeps working and answers with a **307 redirect** to the canonical URL:
-
-| Purpose | URL |
-|---|---|
-| Public share | `/apps/files_sharing_raw/{token}` |
-| Public share + path | `/apps/files_sharing_raw/{token}/{path}` |
-| Private file | `/apps/files_sharing_raw/u/{userId}/{path}` |
-| RSS alias | `/apps/files_sharing_raw/rss` or `/apps/files_sharing_raw/rss/{path}` |
+[[Enabling raw access]]
