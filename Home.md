@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@eda39bc/img/app.svg"><img src="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@eda39bc/img/app-dark.svg" alt="Raw Fileserver" width="72"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@main/img/app.svg"><img src="https://cdn.jsdelivr.net/gh/ernolf/files_sharing_raw@main/img/app-dark.svg" alt="Raw Fileserver" width="72"></picture>
 
 # `files_sharing_raw` — Nextcloud Raw Fileserver
 
