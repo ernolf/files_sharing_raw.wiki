@@ -3,8 +3,12 @@
 > [!TIP]
 > **TL;DR** Nothing is served until a token is enabled, in the Files sidebar or in the config.
 
-> [!WARNING]
-> **Password-protected shares are served without a password check.** Raw delivery has no UI and therefore no password prompt, so `/raw/{token}` hands the content to anyone who has the URL, whatever password is set on the share. Enable raw access only on shares whose content may be public. For password-protected access use [WebDAV on public shares](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html#accessing-public-shares-over-webdav).
+> [!IMPORTANT]
+> **Password-protected shares are never served raw.** `/raw/{token}` has no UI, so there is nowhere to ask for a password. A share with a password therefore answers `/raw/` with a plain 404, even when its token is allowed in the config, and **Enable raw link** in the Files sidebar stays greyed out until the password is removed.
+>
+> That holds since **0.9.0** (Nextcloud 34-35) and **0.7.5** (Nextcloud 32-33). Older versions ignored the password and handed the content to anyone who had the URL. The update closes that gap for good: it switches raw access off on every share that already has a password.
+>
+> For password-protected access to the file itself, use [WebDAV on public shares](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html#accessing-public-shares-over-webdav).
 
 ## 🖱️ In the Files sidebar
 

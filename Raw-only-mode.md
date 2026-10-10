@@ -12,6 +12,8 @@ For a **shared folder** this matters most: without raw-only, anyone with the sha
 
 With **Enable raw link** active, open the **⋯** (three dots) menu in the raw link row and tick **Raw only**. From then on `/s/<token>` returns 404 for that share.
 
+A share with a password is never served raw, so raw-only leaves its `/s/<token>` page reachable.
+
 ## ⚙️ In the config
 
 | Key | Content |
