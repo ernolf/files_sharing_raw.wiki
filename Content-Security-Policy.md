@@ -21,8 +21,8 @@ The app checks these selectors in order and uses the first that matches:
 |---|---|---|
 | 1 | `token` (config) | exact public share token in `raw_csp['token']` |
 | 2 | per-share CSP | the policy stored in the Files sidebar or through the API, if the share is raw-enabled |
-| 3 | `path_prefix` (config) | longest matching prefix, absolute (starting with `/apps/files_sharing_raw`, `/raw` or `/rss`) or relative (the path after the app prefix and token) |
-| 4 | `path_contains` (config) | substring of the full request path or of the path after the app prefix |
+| 3 | `path_prefix` (config) | longest matching prefix, absolute (starting with `/raw` or `/rss`) or relative (the path after the token or user) |
+| 4 | `path_contains` (config) | substring of the full request path or of the path after the token or user |
 | 5 | `extension` (config) | file extension, for example `html`, `json` |
 | 6 | `mimetype` (config) | MIME type, for example `text/html`, `application/json` |
 | 7 | default | the policy above |

@@ -30,13 +30,11 @@ In the associative format only these directive names are accepted; unknown ones 
 | Selector | Key | Matches |
 |---|---|---|
 | `token` | share token | the token of a public share URL; never a private URL |
-| `path_prefix` | starts with `/apps/files_sharing_raw`, `/raw` or `/rss` | absolute prefix of the request path, longest match wins |
+| `path_prefix` | starts with `/raw` or `/rss` | absolute prefix of the request path, longest match wins |
 | `path_prefix` | anything else | prefix of the path after the token (public) or after `/u/{user}` (private), longest match wins |
 | `path_contains` | substring | the full request path or the path after the token or user |
 | `extension` | `html`, `json`, ... | file extension, lower case |
 | `mimetype` | `text/html`, ... | MIME type, lower case |
-
-Absolute prefixes can be written in the long form `/apps/files_sharing_raw/{token}/...` or in the short forms `/raw/{token}/...` and `/rss/...` used in URLs. Both the request path and the prefix are mapped onto the long form before matching, so one rule covers all URL forms, whichever form it is written in. The short forms work since 0.9.0 and 0.7.5; older versions match only the long form.
 
 ### `path_contains` with or without slashes
 
@@ -81,7 +79,7 @@ $CONFIG = array (
     'path_prefix' =>
     array(
       // absolute: everything below the share with the token 'special-html'
-      '/apps/files_sharing_raw/special-html/' =>
+      '/raw/special-html/' =>
       array(
         'default-src' => ["'self'"],
         'script-src'  => ["'self'"],
